@@ -1,0 +1,17 @@
+{
+    "name": "devgen124/test-composer-package",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Devgen124\\TestComposerPackage\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Evgeniy Kolegov"
+        }
+    ],
+    "require": {
+        "voku/stringy": "^7.0"
+    }
+}

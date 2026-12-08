@@ -1,0 +1,40 @@
+services:
+  nginx:
+    image: nginx:latest
+    entrypoint: >
+      /bin/sh -c "
+      usermod -u ${UID:-1000} nginx &&
+      groupmod -g ${GID:-1000} nginx &&
+      exec /docker-entrypoint.sh nginx -g 'daemon off;'
+      "
+    volumes:
+      - ./docker/nginx:/etc/nginx/templates
+      - ./:/var/www/html
+      - php-socket:/var/run/php
+    ports:
+      - "80:80"
+    depends_on:
+      - php
+  php:
+    build:
+      context: ./docker/php
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    volumes:
+      - ./:/var/www/html
+      - ./docker/php/zz-socket.conf:/usr/local/etc/php-fpm.d/zz-socket.conf
+      - php-socket:/var/run/php
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+  memcached:
+    image: memcached:latest
+    ports:
+      - "11211:11211"
+volumes:
+  php-socket:
+  redis_data:
